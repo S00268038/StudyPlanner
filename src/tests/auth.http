@@ -6,7 +6,7 @@ Content-Type: application/json
 
 { "name": "", "email": "not-an-email", "password": "123" }
 
-### 2. Register a new user (expect 201)
+### 2. Register a new user (expect 201 the first time, 409 if the account already exists)
 POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
@@ -41,18 +41,18 @@ GET {{baseUrl}}/tasks
 GET {{baseUrl}}/tasks
 Authorization: Bearer {{token}}
 
-### 8. Register a second test user (expect 201)
+### 8. Register a second test user (expect 201 the first time, 409 if it already exists)
 POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
-{ "name": "Test Two", "email": "test2@gmail.com", "password": "Password123" }
+{ "name": "Sarah Two", "email": "Sarah2@gmail.com", "password": "Password123" }
 
 ### Login as the second user
 # @name login2
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
-{ "email": "test2@example.com", "password": "Password123" }
+{ "email": "Sarah2@gmail.com", "password": "Password123" }
 
 ###
 @token2 = {{login2.response.body.token}}
