@@ -15,3 +15,14 @@ export const taskInput = z.object({
   completed: z.boolean().default(false),
   module: z.string().regex(/^[0-9a-fA-F]{24}$/), // must look like a Mongo id
 });
+
+export const registerInput = z.object({
+  name: z.string().min(1).max(60),
+  email: z.email().transform((value) => value.toLowerCase()),
+  password: z.string().min(8).max(100),
+});
+
+export const loginInput = z.object({
+  email: z.email().transform((value) => value.toLowerCase()),
+  password: z.string().min(1),
+});
