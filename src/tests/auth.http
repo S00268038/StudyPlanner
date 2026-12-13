@@ -46,3 +46,42 @@ POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
 { "name": "Test Two", "email": "test2@gmail.com", "password": "Password123" }
+
+### Login as the second user
+# @name login2
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "email": "test2@example.com", "password": "Password123" }
+
+###
+@token2 = {{login2.response.body.token}}
+
+### 9. User 1 creates a module (expect 201)
+# @name createModule
+POST {{baseUrl}}/modules
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Web Programming 2", "code": "COMP07180", "lecturer": "Una", "semester": 1 }
+
+###
+@moduleId = {{createModule.response.body._id}}
+
+### 10. User 2 tries to update user 1's module (expect 403)
+PUT {{baseUrl}}/modules/{{moduleId}}
+Authorization: Bearer {{token2}}
+Content-Type: application/json
+
+{ "name": "Hacked", "code": "COMP07180", "lecturer": "Una", "semester": 1 }
+
+### 11. User 2 tries to delete user 1's module (expect 403)
+DELETE {{baseUrl}}/modules/{{moduleId}}
+Authorization: Bearer {{token2}}
+
+### 12. User 1 updates their own module (expect 200)
+PUT {{baseUrl}}/modules/{{moduleId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Web Programming 2", "code": "COMP07180", "lecturer": "Una", "semester": 2 }

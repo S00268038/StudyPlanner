@@ -7,6 +7,7 @@ export interface ITask {
   priority: "low" | "medium" | "high";
   completed: boolean;
   module: Types.ObjectId;
+  owner: Types.ObjectId;
 }
 
 const taskSchema = new Schema<ITask>(
@@ -17,6 +18,7 @@ const taskSchema = new Schema<ITask>(
     priority: { type: String, enum: ["low", "medium", "high"], required: true },
     completed: { type: Boolean, default: false },
     module: { type: Schema.Types.ObjectId, ref: "Module", required: true }, // the link to a module
+    owner: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true }, // who created it
   },
   { timestamps: true }
 );
