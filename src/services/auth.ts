@@ -24,10 +24,10 @@ export const createUser = async (name: string, email: string, password: string) 
 export const checkPassword = (passwordHash: string, password: string) =>
   argon2.verify(passwordHash, password);
 
-export const createToken = (user: { id: string; email: string; name: string }) =>
-  jwt.sign({ sub: user.id, email: user.email, name: user.name }, getSecret(), {
-    expiresIn: (process.env.JWT_EXPIRES_IN ?? "1h") as jwt.SignOptions["expiresIn"],
-  });
+export const createToken = (user: { id: string; email: string; name: string }) => {
+  const expiresIn = (process.env.JWT_EXPIRES_IN ?? "1h") as NonNullable<jwt.SignOptions["expiresIn"]>;
+  return jwt.sign({ sub: user.id, email: user.email, name: user.name }, getSecret(), { expiresIn });
+};
 
 export const verifyToken = (token: string) =>
   jwt.verify(token, getSecret()) as TokenPayload;
