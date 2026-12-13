@@ -1,0 +1,42 @@
+@baseUrl = http://localhost:3000/api/v1
+
+### 1. Register with bad data (expect 400)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{ "name": "", "email": "not-an-email", "password": "123" }
+
+### 2. Register a new user (expect 201)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{ "name": "Sarah Test", "email": "sarah@gmail.com", "password": "Password123" }
+
+### 3. Register the same email again (expect 409)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{ "name": "Sarah Test", "email": "sarah@gmail.com", "password": "Password123" }
+
+### 4. Login with wrong password (expect 401)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "email": "sarah@gmail.com", "password": "WrongPassword" }
+
+### 5. Login (expect 200 and a token)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "email": "sarah@gmail.com", "password": "Password123" }
+
+###
+@token = {{login.response.body.token}}
+
+### 6. Protected route with NO token (expect 401)
+GET {{baseUrl}}/tasks
+
+### 7. Protected route WITH token (expect 200)
+GET {{baseUrl}}/tasks
+Authorization: Bearer {{token}}
